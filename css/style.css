@@ -114,7 +114,7 @@ input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-
 .header_logo img{ transition: all 0.3s; max-height:150px;background: #fff; border-radius: 50%;}
 
 .header-height{ height: fit-content; width: 100%;}
-#menu_top{ height: fit-content; position: relative; z-index: 99;background: #fff;padding: 5px 0;    background: url("../assets/images/BACKGROUND-435858.png");background-size: cover;background-repeat: no-repeat;background-position: 50% 50%;}
+#menu_top{ height: fit-content; position: relative; z-index: 99;background: #fff;padding: 5px 0;    background: url("../assets/images/BACKGROUND-435858.webp");background-size: cover;background-repeat: no-repeat;background-position: 50% 50%;}
 .menu { position: relative; display: flex; justify-content: space-between;align-items: center;padding-top: 3px;}
 
 
@@ -518,7 +518,6 @@ input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-
 .box-readmore ul li a:hover{color:#767676;}
 
 /* Bài viết */
-.loadkhung_news { display: grid; grid-template-columns: repeat(3,1fr); grid-gap: 15px;}
 
 .share{padding:17px 10px 10px 10px;line-height:normal;border: 1px solid rgba(0,0,0,.1);align-items: center; margin-top:15px;border-radius:5px;display: flex;grid-gap: 10px;}
 .share span{display:block;margin-bottom:5px; position: relative;font-weight: 400;font-size: 12px;width: 8%;}
@@ -784,7 +783,6 @@ div.menu_mobi, div.menu_mobi_add { display: none;}
 
 	.loadkhung_product3 { grid-template-columns: repeat(2,1fr); grid-gap: 15px;}
 	.loadkhung_product1 { grid-template-columns: repeat(2,1fr); grid-gap: 15px;}
-	.loadkhung_news { grid-template-columns: repeat(1,1fr); grid-gap: 15px;}
 	.loadkhung_product { display: grid; grid-template-columns: repeat(2,1fr); grid-gap: 15px;}
 
 	.pro_catagory div { width: calc( ( 100% / 4 ) - 6px ); }

@@ -1,0 +1,31 @@
+/* Styles for the vanilla-JS replacements (lightbox, toast, cart, TOC, product gallery) */
+.toc-list { list-style: none; margin: 0 0 20px; padding: 12px 16px; background: #fff8dc; border-radius: 12px; }
+.toc-list:empty { display: none; }
+.toc-list li { padding: 3px 0; }
+.toc-list li.toc-h3 { padding-left: 18px; }
+.toc-list a { color: var(--color-red, #e00); }
+
+.lb { position: fixed; inset: 0; z-index: 100000; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.88); }
+.lb.is-open { display: flex; }
+.lb img { max-width: 92vw; max-height: 88vh; border-radius: 8px; }
+.lb button { position: absolute; background: rgba(255,255,255,.15); color: #fff; border: 0; width: 44px; height: 44px; border-radius: 50%; font-size: 22px; cursor: pointer; }
+.lb button:hover { background: rgba(255,255,255,.3); }
+.lb__close { top: 20px; right: 20px; }
+.lb__prev { left: 20px; top: 50%; }
+.lb__next { right: 20px; top: 50%; }
+
+.toast { position: fixed; left: 50%; bottom: 40px; transform: translate(-50%, 20px); background: #1b9b45; color: #fff; padding: 12px 22px; border-radius: 99px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .3s, transform .3s; z-index: 100001; }
+.toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+
+.left-pro-detail .gallery-thumb-pro { position: relative; }
+.thumb-pro-detail.is-selected { border-color: var(--color-red, #e00); }
+.left-pro-detail > a.MagicZoom { display: block; }
+
+.cart-table { width: 100%; border-collapse: collapse; }
+.cart-table th, .cart-table td { padding: 12px 8px; border-bottom: 1px solid #eee; text-align: left; vertical-align: middle; }
+.cart-table img { width: 70px; height: 70px; object-fit: cover; border-radius: 8px; }
+.cart-table .cart-remove { background: none; border: 0; color: #c00; cursor: pointer; font-size: 18px; }
+.cart-total { text-align: right; font-size: 20px; font-weight: 700; padding: 16px 8px; color: var(--color-red, #e00); }
+.wrap-cart.has-items { display: block; }
+.mini-cart__list { list-style: none; margin: 0; padding: 0; }
+.mini-cart__list li { padding: 6px 0; border-bottom: 1px solid #eee; font-size: 14px; }

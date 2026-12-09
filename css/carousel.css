@@ -1,0 +1,12 @@
+/* Vanilla replacement for owl.carousel layout */
+.owl-carousel { position: relative; width: 100%; display: block; -webkit-tap-highlight-color: transparent; }
+.owl-carousel .owl-stage-outer { position: relative; overflow: hidden; }
+.owl-carousel .owl-stage { display: flex; will-change: transform; transition-property: transform; transition-timing-function: ease; touch-action: pan-y; }
+.owl-carousel .owl-item { flex: 0 0 auto; min-height: 1px; }
+.owl-carousel .owl-item img { display: block; width: 100%; }
+.owl-carousel.is-dragging .owl-stage { transition: none !important; cursor: grabbing; }
+.owl-carousel .owl-stage-outer { cursor: grab; }
+.owl-carousel.is-dragging img { pointer-events: none; }
+/* Mobile menu overlay + visually hidden helpers */
+.menu_baophu { display: none; }
+.menu_baophu.is-open { display: block; }

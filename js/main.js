@@ -29,10 +29,11 @@ function initCarousels() {
   if (feedback) {
     const c = new Carousel(feedback, {
       speed: 800,
+      // no centre mode: without looping it leaves blank space before the first and after the last slide
       responsive: [
-        { min: 0, items: 2, margin: 6, center: false },
-        { min: 800, items: 3.2, margin: 6, center: true },
-        { min: 1030, items: 4, margin: 6, center: true },
+        { min: 0, items: 2, margin: 6 },
+        { min: 800, items: 3, margin: 6 },
+        { min: 1030, items: 4, margin: 6 },
       ],
     });
     $('.prev-video')?.addEventListener('click', () => c.prev());
@@ -184,6 +185,7 @@ function initToc() {
   const list = $('.toc-list');
   const content = $('#toc-content');
   if (!list || !content) return;
+  const entries = [];
   $$('h1, h2, h3', content).forEach((h, i) => {
     if (!h.textContent.trim()) return;
     h.id = h.id || 'toc-' + i;
@@ -192,7 +194,18 @@ function initToc() {
     li.innerHTML = `<a href="#${h.id}"></a>`;
     $('a', li).textContent = h.textContent.trim();
     list.appendChild(li);
+    entries.push({ heading: h, link: $('a', li) });
   });
+  if (!entries.length) return;
+
+  // highlight the section currently being read
+  const mark = () => {
+    let current = entries[0];
+    entries.forEach((e) => { if (e.heading.getBoundingClientRect().top <= 120) current = e; });
+    entries.forEach((e) => e.link.classList.toggle('is-active', e === current));
+  };
+  window.addEventListener('scroll', mark, { passive: true });
+  mark();
 }
 
 /* ---------- cart (localStorage) ---------- */

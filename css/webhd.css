@@ -542,10 +542,10 @@ a.kham_pha_them i {
   cursor: pointer;
 }
 .all_camnhancuakhachhang .prev-video {
-  left: -15px;
+  left: 12px;
 }
 .all_camnhancuakhachhang .next-video {
-  right: -15px;
+  right: 12px;
 }
 .all_camnhancuakhachhang .control-video i {
   font-size: 18px;
@@ -1615,34 +1615,14 @@ span.woocommerce-Price-amount.amount {
 .camnhancuakhachang_img img {
   max-height: 120px;
 }
-/* Header nav: underline marks the current section; hover previews it */
-.menu_des li > a { position: relative; }
-.menu_des li > a::after {
-  content: "";
-  position: absolute;
-  left: 16px;
-  right: 16px;
-  bottom: 7px;
-  height: 2px;
-  border-radius: 2px;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.menu_des li:first-child > a::after { left: 26px; }
-.menu_des li.menu-z > a::after { right: 28px; }
-.menu_des li:last-child > a::after { left: 32px; right: 24px; }
-.menu_des li.active > a::after,
-.menu_des li > a:hover::after,
-.menu_des li > a:focus-visible::after { transform: scaleX(1); }
-.menu_des li > a:hover:not(:focus-visible)::after { transform: scaleX(1); }
-.menu_des li:not(.active) > a:hover::after { opacity: 0.6; }
+/* Header nav: the current section is marked by text colour only */
 .menu_des li > a:focus-visible { outline: 2px solid #fff; outline-offset: -4px; border-radius: 30px; }
 @media (max-width: 1100px) {
   .menu_des li > a { padding-left: 12px; padding-right: 12px; font-size: 15px; }
-  .menu_des li > a::after { left: 12px; right: 12px; }
   .menu_des li.menu-z > a { padding-right: 22px !important; }
 }
-/* Mobile drawer: current section in brand red */
-div.menu_mobi_add ul li.active > a { color: #e21c1d; font-weight: 600; text-decoration: underline !important; text-underline-offset: 0.35em; text-decoration-thickness: 2px; }
+.menu ul.menu_des li > a:hover, .menu ul.menu_des li > a:focus { text-decoration: none; }
+.menu ul.menu_des li:not(.active) > a:hover { color: #ffe680; }
+.menu ul.menu_des li.active > a { color: #ffd32a; }
+/* Mobile drawer (white background) */
+div.menu_mobi_add ul li.active > a { color: #e21c1d; font-weight: 600; }

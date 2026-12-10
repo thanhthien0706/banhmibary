@@ -114,3 +114,86 @@
 }
 /* hide the table-of-contents frame when the article has no headings */
 .meta-toc:has(.toc-list:empty) { display: none; }
+
+/* ---- News detail: TOC + related posts on the left, article on the right ---- */
+/* overflow-x: hidden on #wrapper would stop the sidebar from sticking */
+#wrapper:has(.article-layout) { overflow: clip visible !important; }
+.article-layout {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+  margin-bottom: 56px;
+}
+.article-aside {
+  position: sticky;
+  top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.article-toc, .article-related { flex-shrink: 0; padding: 20px; border-radius: 20px; }
+.article-toc { background: #fff8c7; }
+.article-toc:has(.toc-list:empty) { display: none; }
+.article-related { background: #fff; border: 1px solid #f0e6c8; }
+.article-aside__title { margin: 0 0 12px; font-size: 16px; font-weight: 700; color: #c91e1e; text-transform: uppercase; }
+
+.article-toc .toc-list { margin: 0; padding: 0; background: none; border-radius: 0; }
+.article-toc .toc-list li { padding: 0; }
+.article-toc .toc-list li.toc-h2 { padding-left: 14px; }
+.article-toc .toc-list li.toc-h3 { padding-left: 28px; }
+.article-toc .toc-list a { display: block; padding: 6px 10px; border-radius: 8px; line-height: 1.45; color: #2b2210; text-decoration: none; }
+.article-toc .toc-list li.toc-h1 a { font-weight: 600; }
+.article-toc .toc-list a:hover { background: rgba(255, 255, 255, .65); color: #c91e1e; }
+.article-toc .toc-list a.is-active { background: #fff; color: #c91e1e; }
+
+.related-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.related-item { display: flex; gap: 12px; align-items: flex-start; }
+.related-item:hover { text-decoration: none; }
+.related-item img { flex: 0 0 72px; width: 72px; height: 72px; object-fit: cover; border-radius: 12px; }
+.related-item__text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.related-item__title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #2b2210;
+}
+.related-item:hover .related-item__title { color: #c91e1e; }
+.related-item__date { font-size: 12px; color: #6c757d; }
+
+.article-main { min-width: 0; }
+.article-header .all_title_tintuc { text-align: left; }
+.article-header .name_tintuc_des { font-size: clamp(1.4rem, 1.1rem + 1vw, 1.9rem); color: #2b2210; text-wrap: balance; }
+.article-body #toc-content h1, .article-body #toc-content h2, .article-body #toc-content h3 { scroll-margin-top: 20px; }
+.article-body #toc-content h1 { margin-top: 1.2em; font-size: 1.5em; }
+.article-body #toc-content h2 { margin-top: 1em; font-size: 1.25em; }
+.article-body #toc-content h3 { margin-top: .8em; font-size: 1.1em; }
+.article-body #toc-content > :first-child { margin-top: 0; }
+.article-body a { overflow-wrap: anywhere; }
+/* centre every photo; the 16px emoji icons stay inline */
+.article-body img:not([width="16"]) { display: block; max-width: 100%; height: auto; margin: 16px auto; border-radius: 16px; }
+
+/* promo-style posts: copy first, photos centred underneath */
+.article-body .story { grid-template-columns: 1fr; gap: 24px; margin: 0; }
+.article-body .story__gallery { position: static; width: 100%; max-width: 640px; margin: 0 auto; }
+.article-body .story__item img { height: 100%; margin: 0; border-radius: 0; }
+
+@media (max-width: 1000px) {
+  .article-layout { display: flex; flex-direction: column; align-items: stretch; gap: 20px; padding: 0 12px; }
+  .article-aside, .article-main { display: contents; }
+  .article-header { order: 1; }
+  .article-toc { order: 2; }
+  .article-body { order: 3; min-width: 0; }
+  .article-related { order: 4; }
+}
+/* keep text clear of the floating delivery buttons on the right */
+@media (min-width: 1001px) and (max-width: 1439px) {
+  .article-layout { padding: 0 90px 0 16px; gap: 32px; grid-template-columns: 280px minmax(0, 1fr); }
+}

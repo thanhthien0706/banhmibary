@@ -2,6 +2,12 @@
 .toc-list { list-style: none; margin: 0 0 20px; padding: 12px 16px; background: #fff8dc; border-radius: 12px; }
 .toc-list:empty { display: none; }
 
+/* Product cards: keep price and button level across a row, however many lines the name takes */
+.sp_noibat { display: flex; flex-direction: column; }
+.sp_noibat .box_text { flex: 1; display: flex; flex-direction: column; }
+.sp_noibat .gia_sanpham { margin-top: auto; }
+.sp_noibat .button_muangay { margin-bottom: 0; }
+
 /* Mobile drawer and its overlay sit above the floating contact buttons (z-index up to 999999) */
 .menu_baophu.is-open { z-index: 1000000; }
 div.menu_mobi_add { z-index: 1000001; }

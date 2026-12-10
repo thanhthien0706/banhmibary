@@ -47,6 +47,8 @@ function initMenu() {
   const overlay = $('.menu_baophu');
   const desktopMenu = $('.menu_cap_cha');
   if (!menu) return;
+  // inside #menu_top (z-index: 99) the drawer would be painted under the dark overlay
+  document.body.appendChild(menu);
   if (desktopMenu) menu.insertAdjacentHTML('beforeend', '<span class="close_menu"><i class="fas fa-times"></i></span><ul>' + desktopMenu.innerHTML + '</ul>');
   const toggle = (e) => {
     e?.preventDefault();
